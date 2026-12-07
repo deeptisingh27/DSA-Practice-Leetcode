@@ -5,15 +5,12 @@ public:
         //prefix sum + hashing
 
         unordered_map<int,int> mp; //<prefixSum , frequency>
+        mp[0] = 1; // Base case: prefix sum 0 occurs once before starting
         
         int currSum=0 , ans=0;
 
-        for(int i:nums){
+        for(int i : nums){
             currSum += i;
-
-            //subarray starts from index 0
-            if (currSum==k)
-                ans += 1;
 
             //subarray starts after index 0
             //If there exists a prefix sum such that currSum - prefixSum = k
@@ -29,6 +26,6 @@ public:
 
 
         //SLIDING WINDOW
-        
+        //cannot use a standard sliding window because the array can contain negative numbers
     }
 };
