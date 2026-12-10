@@ -1,36 +1,26 @@
 class Solution {
 public:
     bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
-        // 128 covers all standard ASCII characters (uppercase, lowercase, digits)
-        bool canReplace[128][128] = {false};
-        
-        // A character can always match itself (0 replacements)
-        for (int i = 0; i < 128; ++i) {
-            canReplace[i][i] = true;
+        //kaun kisme badal sakte hai
+        unordered_map<char, unordered_set<char>> mp;
+        for (auto m : mappings) {
+            mp[m[0]].insert(m[1]);
         }
-        
-        // Record all allowed one-way replacements
-        for (const auto& m : mappings) {
-            canReplace[m[0]][m[1]] = true;
-        }
-        
-        int n = s.length();
-        int m = sub.length();
-        
-        // Try aligning sub at every valid starting index i in s
-        for (int i = 0; i <= n - m; ++i) {
-            bool match = true;
-            for (int j = 0; j < m; ++j) {
-                if (!canReplace[sub[j]][s[i + j]]) {
-                    match = false;
-                    break;
-                }
+
+        //s ke har index 'i' se sub ko match karke dekho
+        for (int i = 0; i <= s.size() - sub.size(); i++) {
+            int j = 0;
+            
+            //Ya toh dono characters pehle se same hain (sub[j] == s[i + j]), OR
+            //mp mein sub[j] ko s[i + j] banane ki permission hai
+            while (j < sub.size() && (sub[j] == s[i + j] || mp[sub[j]].count(s[i + j]))) {
+                j++;
             }
-            if (match) {
-                return true;
-            }
+            
+            // Agar j poora sub.size() tak pahunch gaya, matlab poora word match ho gaya!
+            if (j == sub.size()) return true;
         }
-        
+
         return false;
     }
 };
