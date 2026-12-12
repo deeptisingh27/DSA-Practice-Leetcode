@@ -9,19 +9,14 @@ public:
 
         long long X = 100000; //10^5
 
-        long long a = nums[0]; //smallest element
-        long long b = nums[1]; //second smallest element
-        long long c = nums[n - 2]; //second largest element
-        long long d = nums[n - 1]; //largest element
-
         //2 largest positive numbers * X
-        long long option1 = c * d * X;
+        long long option1 = 1LL * nums[n - 2] * nums[n - 1] * X;
 
         //2 smallest negative numbers * X
-        long long option2 = a * b * X;
+        long long option2 = 1LL * nums[0] * nums[1] * X;
 
         //smallest negative and largest positive elements * -X
-        long long option3 = - a * d * X;
+        long long option3 = - 1LL * nums[0] * nums[n - 1] * X;
 
         return max({option1, option2, option3});
     }
