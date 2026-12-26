@@ -1,8 +1,7 @@
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
-
-        map<int, int> freq;
+        unordered_map<int, int> freq;
         for(int bulb : bulbs){
             freq[bulb]++;
         }
@@ -13,6 +12,7 @@ public:
                 ans.push_back(it.first);
         }
 
+        sort(ans.begin(), ans.end());
         return ans;
     }
 };
